@@ -1,0 +1,21 @@
+# DHCP Lease Conflict Audit
+
+> Detect overlapping active DHCP leases assigned to different client identities.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: As-of epoch seconds and IPv4 lease observations with client, address, start and end.
+- Output: Active lease count, conflicting addresses and clients, aggregate gate.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Offline inventory only; overlapping supplied leases are not proof of live address conflicts. Client labels must be synthetic or authorized.
